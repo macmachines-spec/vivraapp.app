@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" type="image/png" href="/favicon.png?v=2">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/favicon.png?v=3">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <meta name="color-scheme" content="only light">
 <meta name="darkreader-lock">
 <style>:root{color-scheme:only light}</style>
@@ -49,6 +49,7 @@ h1,h2,h3{font-family:var(--display);line-height:1.12;letter-spacing:-.02em;text-
 .nav{position:sticky;top:0;z-index:50;background:rgba(255,251,242,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 24px var(--display);letter-spacing:-.03em}
+.brand .logo{width:40px;height:40px;display:block;flex:none}
 .brand i{width:38px;height:38px;border-radius:12px;background:var(--grad);display:grid;place-items:center;color:#fff;font:800 20px var(--display);font-style:normal;box-shadow:0 6px 16px -4px rgba(124,58,237,.55)}
 .links{display:flex;gap:24px;list-style:none}
 .links a{text-decoration:none;font-weight:500;font-size:15px;color:var(--ink2)}
@@ -188,6 +189,18 @@ section{padding:96px 0;overflow-x:clip}
 .callout .ico{font-size:22px;color:var(--sun-deep);margin-top:2px}
 .callout b{color:var(--ink)}
 
+/* REAL APP PAGES + THEMES (1.7.5) */
+.phone:has(.shot)::before{display:none}
+.screen.shot{padding:0;display:block;height:auto;aspect-ratio:270/580;background:#05050A}
+.screen.shot img{display:block;width:100%;height:auto}
+@media (min-width:641px){.phones .phone:has(.shot){align-self:flex-start}}
+.split.fit{grid-template-columns:1.25fr .75fr;align-items:center}
+.split.fit .sec-head{margin-bottom:36px}
+.tgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.tgrid figure{min-width:0}
+.tgrid img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid rgba(255,255,255,.5);box-shadow:0 18px 34px -18px rgba(26,16,48,.6)}
+.tgrid figcaption{margin-top:10px;text-align:center;font-weight:700;font-size:14.5px;color:var(--ink2)}
+
 /* FITNESS + LANGS */
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chips span{background:var(--white);border:1px solid var(--line);padding:10px 18px;border-radius:14px;font-weight:500;font-size:15px}
@@ -234,6 +247,8 @@ footer a{text-decoration:none;color:rgba(255,255,255,.7)}footer a:hover{color:va
 @media (max-width:1240px){.chip-float{display:none}}
 @media (max-width:1020px){
   .fgrid{grid-template-columns:repeat(2,1fr)}
+  .tgrid{grid-template-columns:repeat(4,1fr)}
+  .split.fit{grid-template-columns:1fr}
   .split,.hero .wrap{grid-template-columns:1fr;gap:48px}
   .split.rev .copy{order:0}
   .stage{margin-top:8px}
@@ -246,6 +261,9 @@ footer a{text-decoration:none;color:rgba(255,255,255,.7)}footer a:hover{color:va
   section{padding:68px 0}
   .hero{padding:44px 0 32px}
   .fgrid{grid-template-columns:1fr}
+  .tgrid{grid-template-columns:repeat(3,1fr);gap:12px}
+  .tgrid img{border-radius:14px}
+  .tgrid figcaption{font-size:12.5px;line-height:1.3}
   .stats .wrap>div{grid-template-columns:repeat(2,1fr);row-gap:20px}
   .stat{border:0}
   .stat:last-child{grid-column:1/-1}
@@ -283,17 +301,21 @@ footer a{text-decoration:none;color:rgba(255,255,255,.7)}footer a:hover{color:va
   <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol>
   <symbol id="i-vol" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></symbol>
   <symbol id="i-end" viewBox="0 0 24 24"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/><path d="m2 2 20 20"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.7 6.3 8.4a8 8 0 1 0 11.4 0z"/><path d="M8.5 14.5a3.6 3.6 0 0 0 3.5 3.5"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><path d="M6.5 6.5v11"/><path d="M17.5 6.5v11"/><path d="M3 9v6"/><path d="M21 9v6"/><path d="M6.5 12h11"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
 </svg>
 
 <nav class="nav">
   <div class="wrap">
-    <a href="#" class="brand" aria-label="Vivra home"><i>V</i>Vivra</a>
+    <a href="#" class="brand" aria-label="Vivra home"><img class="logo" src="favicon.png?v=3" width="40" height="40" alt="">Vivra</a>
     <ul class="links">
       <li><a href="#features">Features</a></li>
       <li><a href="#connect">Chat &amp; Calls</a></li>
       <li><a href="#walk">Walk Together</a></li>
       <li><a href="#meet">Meet</a></li>
+      <li><a href="#themes">Themes</a></li>
       <li><a href="#fitness">Fitness</a></li>
       <li><a href="#pricing">Pricing</a></li>
       <li><a href="vivra-legal.html">Legal</a></li>
@@ -305,7 +327,7 @@ footer a{text-decoration:none;color:rgba(255,255,255,.7)}footer a:hover{color:va
 <header class="hero">
   <div class="wrap">
     <div>
-      <span class="eyebrow">New: Meet, Auras and Walk Together</span>
+      <span class="eyebrow">New: 20 glass themes, moving figures and App lock</span>
       <h1>Build habits.<br><span class="v">Stay connected.</span><br><span class="s">Live better.</span></h1>
       <p class="lead">Vivra tracks your habits, steps and workouts. It also lets you chat, make audio and video calls, walk with a friend and meet new people, all in one app.</p>
       <div class="cta">
@@ -317,25 +339,14 @@ footer a{text-decoration:none;color:rgba(255,255,255,.7)}footer a:hover{color:va
     <div class="stage">
       <div class="chip-float cf1"><span class="ic"><svg class="ico"><use href="#i-flame"/></svg></span><div>47 day streak<small>Morning Run, done</small></div></div>
       <div class="chip-float cf2"><span class="ic"><svg class="ico"><use href="#i-video"/></svg></span><div>Sofia is calling<small>Video call</small></div></div>
-      <div class="phone"><div class="screen">
-        <div class="a-streak"><div><small>Current streak</small><b>47 days</b></div><svg class="ico" style="font-size:34px"><use href="#i-flame"/></svg></div>
-        <div class="a-card ringbox">
-          <div class="dring"><div class="r2"><div class="core"><b>4,515</b><small>of 10,000 steps</small></div></div></div>
-          <div class="trio"><div><b>104</b><span>kcal</span></div><div><b>3.44</b><span>km</span></div><div><b>43</b><span>active min</span></div></div>
-        </div>
-        <div class="a-card" style="display:flex;flex-direction:column;gap:10px">
-          <div class="hrow"><div class="hi"><svg class="ico"><use href="#i-activity"/></svg></div><div><b>Morning run</b><span>Every day</span></div><span class="pill g">Done</span></div>
-          <div class="hrow"><div class="hi"><svg class="ico"><use href="#i-flame"/></svg></div><div><b>Drink water</b><span>Every day</span></div><span class="pill">30 days</span></div>
-          <div class="hrow"><div class="hi"><svg class="ico"><use href="#i-bell"/></svg></div><div><b>Read 20 minutes</b><span>Mon, Wed, Fri</span></div><span class="pill">12 days</span></div>
-        </div>
-      </div></div>
+      <div class="phone"><div class="screen shot"><img src="img/app-home.webp" width="783" height="1682" alt="Vivra Home page with habits, steps and water"></div></div>
     </div>
   </div>
 </header>
 
 <div class="stats"><div class="wrap"><div>
   <div class="stat"><b>22</b><span>Guided exercises</span></div>
-  <div class="stat"><b>20</b><span>Languages</span></div>
+  <div class="stat"><b>21</b><span>Languages</span></div>
   <div class="stat"><b>20</b><span>Themes</span></div>
   <div class="stat"><b>HD</b><span>Audio and video calls</span></div>
   <div class="stat"><b>&infin;</b><span>Habits</span></div>
@@ -349,18 +360,22 @@ footer a{text-decoration:none;color:rgba(255,255,255,.7)}footer a:hover{color:va
       <p>Track your day, then share it with the people who keep you going. All you need is your phone.</p>
     </div>
     <div class="fgrid">
-      <div class="fcard"><div class="fi"><svg class="ico"><use href="#i-flame"/></svg></div><h3>Habit streaks</h3><p>Daily habits with streak counters, a calendar, badges at 7, 30 and 100 days, and a reminder for each habit.</p></div>
+      <div class="fcard"><div class="fi"><svg class="ico"><use href="#i-flame"/></svg></div><h3>Habit streaks</h3><p>Daily habits with streak counters, a calendar, badges at 7, 30 and 100 days, and a daily reminder.</p></div>
       <div class="fcard"><div class="fi"><svg class="ico"><use href="#i-activity"/></svg></div><h3>Steps and activity</h3><p>Automatic step count with distance, calories and active minutes, plus heart rate where your phone supports it. Vivra can spot walking, running, cycling and driving.</p></div>
       <div class="fcard"><div class="fi"><svg class="ico"><use href="#i-chat"/></svg></div><h3>Chat with friends</h3><p>Message friends with photos, videos, voice notes and files. Reply, search and delete for both sides.</p></div>
       <div class="fcard"><div class="fi"><svg class="ico"><use href="#i-video"/></svg></div><h3>Audio and video calls</h3><p>HD calls that can ring on your lock screen like a normal phone call, with mute, speaker and camera controls.</p></div>
-      <div class="fcard"><div class="fi"><svg class="ico"><use href="#i-users"/></svg></div><h3>Groups<span class="tag-new">NEW</span></h3><p>Start a group for your team, family or running club. Chat together, or talk face to face on a group call.</p></div>
-      <div class="fcard"><div class="fi"><svg class="ico"><use href="#i-link"/></svg></div><h3>Walk Together<span class="tag-new">NEW</span></h3><p>Call a friend and watch each other's steps and distance count up while you walk. No GPS.</p></div>
-      <div class="fcard"><div class="fi"><svg class="ico"><use href="#i-spark"/></svg></div><h3>Auras<span class="tag-new">NEW</span></h3><p>Share a photo or a short moment that disappears after 24 or 48 hours. See who viewed it.</p></div>
-      <div class="fcard"><div class="fi"><svg class="ico"><use href="#i-compass"/></svg></div><h3>Vivra Meet<span class="tag-new">NEW</span></h3><p>Meet new people aged 18 and over. Follow, connect and chat. Your Vivra code is not shown.</p></div>
+      <div class="fcard"><div class="fi"><svg class="ico"><use href="#i-users"/></svg></div><h3>Groups</h3><p>Start a group for your team, family or running club. Chat together with voice notes and files, or talk face to face on a group call.</p></div>
+      <div class="fcard"><div class="fi"><svg class="ico"><use href="#i-link"/></svg></div><h3>Walk Together</h3><p>Call a friend and watch each other's steps and distance count up while you walk. No GPS.</p></div>
+      <div class="fcard"><div class="fi"><svg class="ico"><use href="#i-spark"/></svg></div><h3>Auras</h3><p>Share a photo or a short moment that disappears after 24 or 48 hours. See who viewed it.</p></div>
+      <div class="fcard"><div class="fi"><svg class="ico"><use href="#i-compass"/></svg></div><h3>Vivra Meet</h3><p>Meet new people aged 18 and over. Follow, connect, chat and search videos by word. Your Vivra code is not shown.</p></div>
+      <div class="fcard"><div class="fi"><svg class="ico"><use href="#i-drop"/></svg></div><h3>Glass themes<span class="tag-new">NEW</span></h3><p>20 shiny themes, from stone and silk to wood and gold. 4 are free, 16 come with Premium.</p></div>
+      <div class="fcard"><div class="fi"><svg class="ico"><use href="#i-smile"/></svg></div><h3>Moving figures<span class="tag-new">NEW</span></h3><p>Vivra's own figures for your chats, groups and reactions. Free for everyone.</p></div>
+      <div class="fcard"><div class="fi"><svg class="ico"><use href="#i-lock"/></svg></div><h3>App lock<span class="tag-new">NEW</span></h3><p>Open Vivra with your fingerprint, face or phone PIN. Your phone does the check. Vivra never sees your fingerprint, face or PIN.</p></div>
+      <div class="fcard"><div class="fi"><svg class="ico"><use href="#i-bars"/></svg></div><h3>Guided workouts</h3><p>22 exercises with photos, sets, reps and rest timers. They come with Premium.</p></div>
     </div>
     <div class="plus">
       <span class="l">And also</span>
-      <span class="c">Smart reminders</span><span class="c">Health dashboard</span><span class="c">Mood and notes</span><span class="c">Advanced analytics</span><span class="c">Cloud backup</span><span class="c">Workout music</span><span class="c">Custom schedules</span><span class="c">20 dark themes</span>
+      <span class="c">Smart reminders</span><span class="c">Health dashboard</span><span class="c">Mood and notes</span><span class="c">Cloud backup</span><span class="c">Workout music</span><span class="c">Custom schedules</span><span class="c">21 languages</span><span class="c">Gold seal for verified accounts</span>
     </div>
   </div>
 </section>
@@ -380,21 +395,8 @@ footer a{text-decoration:none;color:rgba(255,255,255,.7)}footer a:hover{color:va
     </div>
     <div class="phones">
       <div class="glow"></div>
-      <div class="phone"><div class="screen">
-        <div class="chead"><div class="av c2">L</div><div><b>Lucas</b><span>Online</span></div><div class="acts"><svg class="ico"><use href="#i-phone"/></svg><svg class="ico"><use href="#i-video"/></svg></div></div>
-        <div class="day">TODAY</div>
-        <div class="bub l">Day 30 of the water streak</div>
-        <div class="bub r">That is huge. I am on 12 and struggling</div>
-        <div class="bub call"><svg class="ico" style="font-size:16px;color:#34D399"><use href="#i-phone"/></svg>Voice call 04:22</div>
-        <div class="bub l">Sending you the plan now</div>
-        <div class="bub r">Walk together tonight at 6?</div>
-        <div class="inputbar"><span>Type a message</span><svg class="ico"><use href="#i-mic"/></svg></div>
-      </div></div>
-      <div class="phone"><div class="screen callscr">
-        <div class="av c3 big">S</div>
-        <h4>Sofia</h4><p>Incoming video call</p>
-        <div class="callbtns"><div class="no"><i><svg class="ico"><use href="#i-end"/></svg></i>Decline</div><div class="yes"><i><svg class="ico"><use href="#i-video"/></svg></i>Accept</div></div>
-      </div></div>
+      <div class="phone"><div class="screen shot"><img src="img/app-chat.webp" width="783" height="1682" alt="A chat in Vivra with a walk, a voice note and a moving figure" loading="lazy"></div></div>
+      <div class="phone"><div class="screen shot"><img src="img/app-group.webp" width="783" height="1682" alt="A group chat in Vivra with a walk in progress" loading="lazy"></div></div>
     </div>
   </div>
 </section>
@@ -414,15 +416,7 @@ footer a{text-decoration:none;color:rgba(255,255,255,.7)}footer a:hover{color:va
     </div>
     <div class="phones">
       <div class="glow"></div>
-      <div class="phone"><div class="screen h480">
-        <div class="wt-head"><div><b>Walk Together</b><span>0.10 km together</span></div><div class="tm">02:15</div></div>
-        <div class="wt-grid">
-          <div class="wt-tile"><div class="av c1">Y</div><div><small>You</small><b>64</b><small>steps</small></div></div>
-          <div class="wt-tile"><div class="av c2">E</div><div><small>Emma</small><b>64</b><small>steps</small></div></div>
-          <div class="wt-tile inv"><i><svg class="ico"><use href="#i-plus"/></svg></i>Invite</div>
-        </div>
-        <div class="wt-ctrl"><i><svg class="ico"><use href="#i-mic"/></svg></i><i class="w"><svg class="ico"><use href="#i-vol"/></svg></i><i><svg class="ico"><use href="#i-video"/></svg></i><i class="e"><svg class="ico"><use href="#i-end"/></svg></i></div>
-      </div></div>
+      <div class="phone"><div class="screen shot"><img src="img/app-walkdone.webp" width="783" height="1682" alt="A finished walk in Vivra, 5.2 km with three friends" loading="lazy"></div></div>
     </div>
   </div>
 </section>
@@ -431,20 +425,7 @@ footer a{text-decoration:none;color:rgba(255,255,255,.7)}footer a:hover{color:va
   <div class="wrap split">
     <div class="phones">
       <div class="glow"></div>
-      <div class="phone"><div class="screen h440">
-        <div class="auras">
-          <div><span class="ar"><span class="av c1">Y</span></span>You</div>
-          <div><span class="ar"><span class="av c2">L</span></span>Lucas</div>
-          <div><span class="ar"><span class="av c3">S</span></span>Sofia</div>
-          <div><span class="ar seen"><span class="av c4">D</span></span>Daniel</div>
-        </div>
-        <div class="prof">
-          <div class="cover"></div>
-          <div class="row"><div class="av c3">S</div><div><div class="nm">Sofia Martin</div><div class="onl">Online now</div></div></div>
-          <div class="btns"><span>Follow</span><span class="o">Connect</span></div>
-        </div>
-        <div class="post"><small>Sofia Martin, 2 h ago</small>First 10,000 steps this week. Who is joining me tomorrow?</div>
-      </div></div>
+      <div class="phone"><div class="screen shot"><img src="img/app-meet.webp" width="783" height="1682" alt="The Meet feed in Vivra" loading="lazy"></div></div>
     </div>
     <div class="copy">
       <span class="eyebrow">Auras and Vivra Meet</span>
@@ -460,18 +441,48 @@ footer a{text-decoration:none;color:rgba(255,255,255,.7)}footer a:hover{color:va
   </div>
 </section>
 
-<section id="fitness">
+<section class="band" id="themes">
   <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Glass themes</span>
+      <h2>Make Vivra yours</h2>
+      <p>20 shiny themes with a glass look and clear, bright buttons. 4 are free, 16 come with Premium. Here are 12 of them.</p>
+    </div>
+    <div class="tgrid">
+      <figure><img src="img/theme-blue_agate.webp" width="360" height="468" alt="Blue Agate theme" loading="lazy"><figcaption>Blue Agate</figcaption></figure>
+      <figure><img src="img/theme-liquid_gold.webp" width="360" height="468" alt="Liquid Gold theme" loading="lazy"><figcaption>Liquid Gold</figcaption></figure>
+      <figure><img src="img/theme-lava_glass.webp" width="360" height="468" alt="Lava Glass theme" loading="lazy"><figcaption>Lava Glass</figcaption></figure>
+      <figure><img src="img/theme-moon_pearl.webp" width="360" height="468" alt="Moon Pearl theme" loading="lazy"><figcaption>Moon Pearl</figcaption></figure>
+      <figure><img src="img/theme-walnut_gloss.webp" width="360" height="468" alt="Walnut Gloss theme" loading="lazy"><figcaption>Walnut Gloss</figcaption></figure>
+      <figure><img src="img/theme-malachite.webp" width="360" height="468" alt="Malachite theme" loading="lazy"><figcaption>Malachite</figcaption></figure>
+      <figure><img src="img/theme-rose_satin.webp" width="360" height="468" alt="Rose Satin theme" loading="lazy"><figcaption>Rose Satin</figcaption></figure>
+      <figure><img src="img/theme-black_marble.webp" width="360" height="468" alt="Black Marble theme" loading="lazy"><figcaption>Black Marble</figcaption></figure>
+      <figure><img src="img/theme-black_opal.webp" width="360" height="468" alt="Black Opal theme" loading="lazy"><figcaption>Black Opal</figcaption></figure>
+      <figure><img src="img/theme-pink_diamond.webp" width="360" height="468" alt="Pink Diamond theme" loading="lazy"><figcaption>Pink Diamond</figcaption></figure>
+      <figure><img src="img/theme-ruby_lacquer.webp" width="360" height="468" alt="Ruby Lacquer theme" loading="lazy"><figcaption>Ruby Lacquer</figcaption></figure>
+      <figure><img src="img/theme-mercury.webp" width="360" height="468" alt="Mercury theme" loading="lazy"><figcaption>Mercury</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="fitness">
+  <div class="wrap split fit">
+    <div>
     <div class="sec-head">
       <span class="eyebrow">Fitness suite</span>
       <h2>22 exercises, zero excuses</h2>
-      <p>Strength, cardio and flexibility with photo guides, instructions, sets, reps and rest timers.</p>
+      <p>Strength, cardio and flexibility, step by step. Each move has a photo, an explanation, sets, reps, a rest timer and music. The workouts come with Premium.</p>
     </div>
     <div class="chips cat">
       <div><h3>Strength</h3><div class="chips"><span>Push-up</span><span>Squat</span><span>Dumbbell Row</span><span>Lunge</span><span>Plank</span><span>Glute Bridge</span></div></div>
       <div><h3>Cardio</h3><div class="chips"><span>Jumping Jacks</span><span>High Knees</span><span>Burpee</span><span>Mountain Climbers</span><span>Jump Rope</span></div></div>
       <div><h3>Flexibility</h3><div class="chips"><span>Standing Quad Stretch</span><span>Hamstring Stretch</span><span>Hip Flexor Stretch</span><span>Child's Pose</span><span>Chest Opener</span><span>Seated Spinal</span></div></div>
       <div><h3>Core</h3><div class="chips"><span>Crunch</span><span>Leg Raise</span><span>Russian Twist</span><span>Dead Bug</span><span>Hollow Hold</span></div></div>
+    </div>
+    </div>
+    <div class="phones">
+      <div class="glow"></div>
+      <div class="phone"><div class="screen shot"><img src="img/app-workshot.webp" width="783" height="1682" alt="A guided workout in Vivra, push-up with photo, timer and explanation" loading="lazy"></div></div>
     </div>
   </div>
 </section>
@@ -481,10 +492,10 @@ footer a{text-decoration:none;color:rgba(255,255,255,.7)}footer a:hover{color:va
     <div class="sec-head">
       <span class="eyebrow">Global reach</span>
       <h2>Speak your language</h2>
-      <p>Vivra comes in 20 languages, so everyone can build better habits wherever they are.</p>
+      <p>Vivra comes in 21 languages, so everyone can build better habits wherever they are. English and Romanian are free for everyone.</p>
     </div>
     <div class="chips langs">
-      <span>English</span><span>Spanish</span><span>French</span><span>German</span><span>Portuguese</span><span>Arabic</span><span>Hindi</span><span>Chinese</span><span>Japanese</span><span>Korean</span><span>Italian</span><span>Dutch</span><span>Russian</span><span>Turkish</span><span>Polish</span><span>Swedish</span><span>Norwegian</span><span>Igbo</span><span>Swahili</span><span>Danish</span>
+      <span>English</span><span>Romanian</span><span>Spanish</span><span>French</span><span>German</span><span>Portuguese</span><span>Arabic</span><span>Hindi</span><span>Chinese</span><span>Japanese</span><span>Korean</span><span>Italian</span><span>Dutch</span><span>Russian</span><span>Turkish</span><span>Polish</span><span>Swedish</span><span>Norwegian</span><span>Igbo</span><span>Swahili</span><span>Danish</span>
     </div>
   </div>
 </section>
@@ -508,6 +519,9 @@ footer a{text-decoration:none;color:rgba(255,255,255,.7)}footer a:hover{color:va
           <li><svg class="ico"><use href="#i-check"/></svg>Streaks, calendar and badges</li>
           <li><svg class="ico"><use href="#i-check"/></svg>Step and activity tracking</li>
           <li><svg class="ico"><use href="#i-check"/></svg>Mood tracking</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>4 glass themes and App lock</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Moving figures and reactions</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>English and Romanian</li>
           <li class="no"><svg class="ico"><use href="#i-x"/></svg>19 extra languages</li>
           <li class="no"><svg class="ico"><use href="#i-x"/></svg>Full fitness suite</li>
           <li class="no"><svg class="ico"><use href="#i-x"/></svg>16 premium themes and cloud backup</li>
@@ -520,11 +534,10 @@ footer a{text-decoration:none;color:rgba(255,255,255,.7)}footer a:hover{color:va
         <div class="price">$2.99<small> /month</small></div><div class="sub">Billed monthly, cancel any time</div>
         <ul>
           <li><svg class="ico"><use href="#i-check"/></svg>Everything in Free</li>
-          <li><svg class="ico"><use href="#i-check"/></svg>All 20 languages</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>All 21 languages</li>
           <li><svg class="ico"><use href="#i-check"/></svg>Full fitness suite, 22 exercises</li>
           <li><svg class="ico"><use href="#i-check"/></svg>All 20 themes</li>
           <li><svg class="ico"><use href="#i-check"/></svg>Individual habit reminders</li>
-          <li><svg class="ico"><use href="#i-check"/></svg>Advanced analytics</li>
           <li><svg class="ico"><use href="#i-check"/></svg>Cloud backup</li>
           <li><svg class="ico"><use href="#i-check"/></svg>Priority support</li>
         </ul>
@@ -535,11 +548,10 @@ footer a{text-decoration:none;color:rgba(255,255,255,.7)}footer a:hover{color:va
         <div class="price">$29.99<small> /year</small></div><div class="sub">Save 16%, about $2.50 a month</div>
         <ul>
           <li><svg class="ico"><use href="#i-check"/></svg>Everything in Free</li>
-          <li><svg class="ico"><use href="#i-check"/></svg>All 20 languages</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>All 21 languages</li>
           <li><svg class="ico"><use href="#i-check"/></svg>Full fitness suite, 22 exercises</li>
           <li><svg class="ico"><use href="#i-check"/></svg>All 20 themes</li>
           <li><svg class="ico"><use href="#i-check"/></svg>Individual habit reminders</li>
-          <li><svg class="ico"><use href="#i-check"/></svg>Advanced analytics</li>
           <li><svg class="ico"><use href="#i-check"/></svg>Cloud backup</li>
           <li><svg class="ico"><use href="#i-check"/></svg>Priority support</li>
         </ul>
@@ -567,7 +579,7 @@ footer a{text-decoration:none;color:rgba(255,255,255,.7)}footer a:hover{color:va
   <div class="wrap">
     <div class="fgrid2">
       <div>
-        <a href="#" class="brand"><i>V</i>Vivra</a>
+        <a href="#" class="brand"><img class="logo" src="favicon.png?v=3" width="40" height="40" alt="">Vivra</a>
         <p>Build habits. Track fitness. Stay connected. Live better, every single day.</p>
       </div>
       <div><h4>App</h4><ul><li><a href="#features">Features</a></li><li><a href="#connect">Chat and Calls</a></li><li><a href="#walk">Walk Together</a></li><li><a href="#meet">Meet</a></li><li><a href="#fitness">Fitness Suite</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#download">Download</a></li></ul></div>
@@ -579,7 +591,7 @@ footer a{text-decoration:none;color:rgba(255,255,255,.7)}footer a:hover{color:va
         <li><a href="mailto:support@vivraapp.app?subject=Vivra%20feature%20request">Feature request</a></li>
       </ul></div>
     </div>
-    <div class="fbot"><span>&copy; 2026 VORKNEX S.R.L. All rights reserved. Built with care in Romania.</span><span><a href="mailto:support@vivraapp.app">support@vivraapp.app</a></span></div>
+    <div class="fbot"><span>&copy; 2027 VORKNEX S.R.L. All rights reserved. Built with care in Romania.</span><span><a href="mailto:support@vivraapp.app">support@vivraapp.app</a></span></div>
   </div>
 </footer>
 
